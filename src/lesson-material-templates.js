@@ -4,7 +4,8 @@
 const MTI_MATERIAL_CARD_TYPES=[
  {value:"book_reflection",label:"Read a book + reflection"},
  {value:"fill_blanks",label:"Fill in the blanks"},
- {value:"book_study_guide",label:"Book and study guide"}
+ {value:"book_study_guide",label:"Book and study guide"},
+ {value:"book_workbook",label:"Book and workbook"}
 ];
 function mtiMaterialClean(v,max=180){
  return String(v==null?"":v).replace(/[\r\n\t]+/g," ").replace(/\s{2,}/g," ").trim().slice(0,max);
@@ -32,6 +33,8 @@ function mtiMaterialCardBody(card){
   return "Read "+material+" and complete the fill-in-the-blank questions in the assigned material. Fill in all the missing answers and hand in your completed work.";
  if(type==="book_study_guide")
   return "Read "+material+" and complete the accompanying study guide. Hand in the completed study guide with your lesson assignment.";
+ if(type==="book_workbook")
+  return "Read "+material+" and complete the accompanying workbook. Hand in the completed workbook with your lesson assignment.";
  return "";
 }
 function mtiMaterialCardText(card){
